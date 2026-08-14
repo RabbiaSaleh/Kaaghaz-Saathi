@@ -1,206 +1,191 @@
-# 📄 Kaghaz Saathi AI
+# Kaghaz Saathi AI
 
 **Pakistan Document Preparation Assistant**
 
-Government office jaane se pehle apni tayari check karein.
+Kaghaz Saathi helps people prepare for common government document processes in Pakistan before they visit an office. It turns confusing requirements into a clear checklist, city-aware guidance, and practical next steps — in English, Urdu, and Roman Urdu.
 
-Kaghaz Saathi helps Pakistani citizens prepare documents for common government processes — **Domicile, CNIC, Passport, Driving Licence, and Scholarships** — in **English, Urdu, and Roman Urdu**.
-
-> 🇵🇰 Built for Pakistan · Offline-ready · Privacy-first · Optional Gemini AI
+**Live idea:** fewer wasted trips, fewer missing papers, more confidence at the counter.
 
 ---
 
-## ✨ Features
+## Why it exists
 
-| Feature | Description |
-|--------|-------------|
-| **Service checklists** | Domicile, CNIC, Passport, Learner Licence, Scholarship |
-| **City-aware notes** | Lahore, Karachi, Islamabad, Peshawar, Quetta, and more |
-| **Process steps** | Clear next actions for each service |
-| **Common mistakes** | Avoid the errors people make most often |
-| **Readiness score** | See how prepared you are (0–100%) |
-| **Share readiness** | Copy / share status for WhatsApp |
-| **Print checklist** | Clean printable list before you visit the office |
-| **Multi-language** | English · Urdu · Roman Urdu |
-| **Voice input** | Speak your question (supported browsers) |
-| **Dark mode** | Easy on the eyes |
-| **Demo journey** | One-click sample flow for demos |
-| **Profile tips** | General / Student / Overseas context |
-| **Optional Gemini AI** | Smarter answers when API key is added |
-| **Offline smart mode** | Works without internet or API key |
+Applying for a domicile, CNIC update, passport, driving licence, or scholarship often fails on the first visit because something small is missing — a photocopy, an affidavit, the wrong city assumption, or unclear steps.
+
+Kaghaz Saathi focuses on **preparation**, not paperwork submission. It helps users:
+
+- Understand what documents are typically needed
+- Check what they already have
+- See what is still missing
+- Learn common mistakes and local notes
+- Walk in better prepared
 
 ---
 
-## 🚀 Quick Start (no install)
+## Core features
 
-1. Download or clone this repository.
-2. Open the folder `kaghaz-saathi` (or project root).
-3. **Double-click `index.html`** — it opens in your browser.
+### Smart service checklists
+Dedicated preparation lists for:
 
-No Node.js, no build step, no server required for basic use.
+- **Domicile Certificate**
+- **CNIC Renewal / Correction**
+- **Passport Application / Renewal**
+- **Learner Driving Licence**
+- **Scholarship Applications**
+
+Each checklist includes short notes so users know *why* an item matters.
+
+### Readiness score
+Users tick the documents they already have. The app calculates a live readiness percentage so progress is visible and motivating.
+
+### City-aware guidance
+Notes adapt for major cities such as Lahore, Karachi, Islamabad, Rawalpindi, Peshawar, Quetta, Multan, and Faisalabad — because procedures and counters often differ by location.
+
+### Process steps
+Beyond a document list, each service includes a simple step-by-step flow: what to collect, where the process usually goes, and what to do next.
+
+### Common mistakes
+Every service highlights frequent errors (unclear copies, missing affidavits, wrong assumptions about fees or medical certificates) so users can avoid them before leaving home.
+
+### Missing-document tips
+When something is unchecked, the app can surface practical guidance on how to obtain or substitute common items where appropriate.
+
+### Multilingual experience
+Full support for:
+
+- English  
+- Urdu  
+- Roman Urdu  
+
+The interface and guidance switch with one tap, including right-to-left layout for Urdu.
+
+### Optional AI assistant
+Users can ask questions in natural language. With a Gemini API key configured, responses use real AI grounded in the built-in knowledge base. Without a key, a strong offline mode still answers using the same structured data.
+
+### Privacy-first design
+- No account required  
+- No upload of personal identity numbers  
+- Clear warnings never to share CNIC, OTP, PIN, or passwords  
+- Offline-capable by default  
+
+### Share & print
+- **Share readiness** — copy a short status summary for messaging apps  
+- **Print checklist** — clean printable view for carrying to the office  
+
+### Extra usability
+- Voice input (supported browsers)  
+- Dark mode  
+- Student / Overseas / General profile context  
+- One-click demo journey to explore a full example flow  
+- Mobile-friendly layout  
+
+---
+
+## How it works
+
+1. **Choose a service**  
+   Pick Domicile, CNIC, Passport, Driving Licence, or Scholarship.
+
+2. **Select your city**  
+   City notes and context update automatically.
+
+3. **Tick what you already have**  
+   The readiness score updates in real time.
+
+4. **Review steps & mistakes**  
+   See process steps, local notes, and common pitfalls.
+
+5. **Ask questions**  
+   Type (or speak) in English, Urdu, or Roman Urdu for guidance.
+
+6. **Print or share**  
+   Take a checklist or readiness summary with you.
+
+The product does **not** claim official approval or invent exact fees and timings. It consistently reminds users to verify final requirements with the relevant department.
+
+---
+
+## Supported services (summary)
+
+| Service | Focus |
+|--------|--------|
+| Domicile | Identity copy, residence proof, photos, form, affidavit |
+| CNIC | Original card, copies, supporting docs for corrections, fee awareness |
+| Passport | CNIC, previous passport if renewing, fee preparation |
+| Driving licence (learner) | CNIC, photos, medical if required, fee awareness |
+| Scholarship | Results, ID/B-form, domicile, income proof, enrollment proof |
+
+Each service includes documents, steps, city notes, and common mistakes.
+
+---
+
+## Technology
+
+- **Frontend:** HTML, CSS, vanilla JavaScript (no heavy framework)
+- **Data:** Structured knowledge base embedded in the app
+- **AI (optional):** Google Gemini API for natural-language answers
+- **Hosting:** Static site — works by opening `index.html` or via any static host (e.g. GitHub Pages)
+- **Offline:** Core checklist and guidance work without a network connection
 
 ```
-kaghaz-saathi/
-├── index.html      # Main app
-├── style.css       # Styles (incl. dark mode)
-├── script.js       # Logic + knowledge base + optional AI
-├── manifest.json   # PWA-style metadata
-└── README.md       # This file
+├── index.html      # Application shell
+├── style.css       # Layout, themes, print styles
+├── script.js       # Logic, knowledge base, optional AI
+├── manifest.json   # App metadata
+└── README.md
 ```
 
 ---
 
-## 🤖 Optional: Enable Real AI (Gemini)
+## Getting started
 
-By default the app runs in **offline smart mode** (local knowledge base).
+### Run locally
+1. Open the project folder  
+2. Double-click `index.html`  
+3. Use the app in the browser  
 
-To enable **Gemini AI**:
+No build step or server is required for standard use.
 
-1. Get a free API key: [Google AI Studio](https://aistudio.google.com/apikey)
-2. Open `script.js`
-3. Find this line near the top:
+### Enable AI (optional)
+1. Create a key at [Google AI Studio](https://aistudio.google.com/apikey)  
+2. In `script.js`, set:
 
 ```js
-const GEMINI_API_KEY = "";
+const GEMINI_API_KEY = "YOUR_KEY_HERE";
 ```
 
-4. Paste your key:
+3. Refresh the page  
 
-```js
-const GEMINI_API_KEY = "AIzaSy...your_key_here";
-```
+If the key is missing or the request fails, the app continues in offline smart mode.
 
-5. Save and refresh the page.
+### Deploy as a static site
+Upload the project files to any static hosting provider.  
+For GitHub Pages: push the repository, then enable Pages from the `main` branch root. The site will be available at:
 
-The chat header will show **AI mode · Gemini**.
-
-> ⚠️ **Security note:** Do not commit a real API key to a public GitHub repo.  
-> For public demos, keep the key empty (offline mode) or use a restricted key / backend proxy.
+`https://<username>.github.io/<repo-name>/`
 
 ---
 
-## 🌐 Deploy Live on GitHub Pages (free)
+## Design principles
 
-### Step 1 — Create a GitHub repository
-
-1. Go to [github.com](https://github.com) and sign in.
-2. Click **New repository**.
-3. Name it e.g. `kaghaz-saathi` (or any name).
-4. Keep it **Public**.
-5. Do **not** add a README if you already have files (or you can merge later).
-6. Click **Create repository**.
-
-### Step 2 — Upload your files
-
-**Option A — GitHub website (easiest)**
-
-1. On the new repo page, click **uploading an existing file**.
-2. Drag and drop:
-   - `index.html`
-   - `style.css`
-   - `script.js`
-   - `manifest.json`
-   - `README.md`
-3. Commit changes.
-
-**Option B — Git command line**
-
-```bash
-git init
-git add index.html style.css script.js manifest.json README.md
-git commit -m "Initial commit: Kaghaz Saathi AI"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/kaghaz-saathi.git
-git push -u origin main
-```
-
-Replace `YOUR_USERNAME` with your GitHub username.
-
-### Step 3 — Turn on GitHub Pages
-
-1. Open your repository on GitHub.
-2. Go to **Settings** → **Pages** (left sidebar).
-3. Under **Source**, select:
-   - Branch: `main`
-   - Folder: `/ (root)`
-4. Click **Save**.
-5. Wait 1–2 minutes.
-
-Your live site will be:
-
-```
-https://YOUR_USERNAME.github.io/kaghaz-saathi/
-```
-
-If the repo name is different, use that name in the URL.
-
-### Step 4 — Share the link
-
-Use the Pages URL in your hackathon submission, demo, or social posts.
+- **Practical over theoretical** — actionable checklists, not long policy text  
+- **Local first** — language and city context matter in Pakistan  
+- **Honest limits** — no fake fees, no false guarantees; verify with officials  
+- **Accessible** — works on everyday phones and low-friction setups  
+- **Respectful of privacy** — preparation help without collecting sensitive IDs  
 
 ---
 
-## 🧪 Demo tips (hackathon)
+## Disclaimer
 
-1. Click **Watch Demo Journey** for an automatic Lahore domicile walkthrough.
-2. Switch language (اردو / English).
-3. Change city and show city-specific notes.
-4. Tick documents and watch the readiness % update.
-5. Use **Share Readiness** and **Print Checklist**.
-6. (Optional) Enable Gemini and ask a mixed Roman Urdu question.
+Kaghaz Saathi is a preparation assistant. Government requirements can change and often vary by city, province, and office. Always confirm the latest documents, fees, and procedures with the relevant official department (for example NADRA, Regional Passport Office, Excise & Taxation, or the Deputy Commissioner office).
 
 ---
 
-## 🛡️ Privacy & disclaimer
+## License
 
-- No account required.
-- Nothing is uploaded to a server in offline mode.
-- Do **not** enter complete CNIC numbers, passwords, PINs, or OTPs.
-- Requirements vary by city and department.
-- **Always verify final requirements** with the official office (NADRA, Passport Office, Excise, DC office, etc.).
-
-This is a preparation assistant / prototype, not an official government service.
+MIT License — free to use, adapt, and share.
 
 ---
 
-## 🛠️ Tech stack
-
-- HTML5 · CSS3 · Vanilla JavaScript (no framework)
-- Optional: Google Gemini API (`gemini-2.0-flash`)
-- GitHub Pages for free hosting
-- Works as a static site / simple PWA-style app
-
----
-
-## 🗺️ Roadmap ideas
-
-- More services (property, vehicle, FBR-related guidance)
-- Community-verified city requirement updates
-- WhatsApp bot version
-- Official source links per city
-- Backend proxy so API keys stay private
-
----
-
-## 👥 Contributing
-
-Pull requests and suggestions are welcome — especially:
-
-- Better city-specific notes
-- Additional services
-- Urdu copy improvements
-- Accessibility fixes
-
----
-
-## 📄 License
-
-MIT License — free to use, modify, and share for learning and social-good projects.
-
----
-
-## 🇵🇰 Made for Pakistan
-
-Kaghaz Saathi exists so fewer people waste days because of missing documents.
-
-**Prepare first. Visit once.**
+**Prepare first. Visit with confidence.**
