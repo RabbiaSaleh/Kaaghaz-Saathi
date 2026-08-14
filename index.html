@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kaghaz Saathi — Pakistan's document preparation assistant. Get ready before visiting government offices for Domicile, CNIC, Passport, Driving Licence & Scholarships.">
+  <meta name="theme-color" content="#087f5b">
+  <title>Kaghaz Saathi AI — Pakistan Document Assistant</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-content">
+      <div class="brand">
+        <div class="brand-icon">📄</div>
+        <div>
+          <h2>Kaghaz Saathi</h2>
+          <span>Pakistan Document Assistant</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="darkModeButton" class="outline-button" title="Toggle dark mode">🌙</button>
+        <button id="languageButton" class="outline-button">اردو</button>
+        <button id="resetChatButton" class="outline-button">New Chat</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+
+    <!-- HERO / PROBLEM -->
+    <section class="intro-section">
+      <div class="badge">🇵🇰 Made for Pakistan · Offline-ready</div>
+      <h1>
+        Government office jaane se pehle
+        <span>apni tayari check karein.</span>
+      </h1>
+      <p class="hero-sub">
+        Har saal lakhs of people incomplete documents ki wajah se wapas aate hain.
+        Kaghaz Saathi aapko pehle se ready karta hai — Urdu, Roman Urdu ya English mein.
+      </p>
+
+      <div class="impact-stats">
+        <div class="stat">
+          <strong>5+</strong>
+          <span>Services</span>
+        </div>
+        <div class="stat">
+          <strong>City-aware</strong>
+          <span>Guidance</span>
+        </div>
+        <div class="stat">
+          <strong>100%</strong>
+          <span>Free & Private</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button id="demoButton" class="primary-button">▶ Watch Demo Journey</button>
+        <button id="startButton" class="secondary-button">Start Preparing</button>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section">
+      <h2 class="section-title">How it works</h2>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-num">1</div>
+          <h3>Select service</h3>
+          <p>Domicile, CNIC, Passport, Licence ya Scholarship choose karein.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">2</div>
+          <h3>Check what you have</h3>
+          <p>Jo documents pehle se hain unhe tick karein. Readiness score dekhein.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">3</div>
+          <h3>Get next steps</h3>
+          <p>Missing items, city tips aur common mistakes samjhein — phir office jayein.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- APP -->
+    <section class="app-layout" id="appSection">
+
+      <!-- Chat -->
+      <div class="chat-card">
+        <div class="chat-header">
+          <div class="bot-avatar">🤖</div>
+          <div>
+            <h3>Kaghaz Saathi AI</h3>
+            <p id="aiStatusLine">Document preparation assistant</p>
+          </div>
+          <div class="online-dot"></div>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"></div>
+        <div id="typingIndicator" class="typing-indicator hidden">Kaghaz Saathi is typing...</div>
+
+        <div class="profile-bar">
+          <span class="profile-label">I am:</span>
+          <button class="profile-chip active" data-profile="general">General</button>
+          <button class="profile-chip" data-profile="student">Student</button>
+          <button class="profile-chip" data-profile="overseas">Overseas</button>
+        </div>
+
+        <div class="quick-actions">
+          <button class="quick-button" data-service="domicile">🏠 Domicile</button>
+          <button class="quick-button" data-service="cnic">🪪 CNIC</button>
+          <button class="quick-button" data-service="passport">🛂 Passport</button>
+          <button class="quick-button" data-service="driving">🚗 Driving Licence</button>
+          <button class="quick-button" data-service="scholarship">🎓 Scholarship</button>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+          <button type="button" id="voiceButton" class="voice-button" title="Voice input">🎤</button>
+          <textarea id="messageInput" rows="1" placeholder="Example: Mujhe Lahore mein domicile banana hai"></textarea>
+          <button type="submit" class="send-button">➤</button>
+        </form>
+        <div class="chat-note">Do not share your complete CNIC number, password, PIN, or OTP. Always verify with official sources.</div>
+      </div>
+
+      <!-- Checklist Sidebar -->
+      <aside class="checklist-card">
+        <div class="checklist-heading">
+          <div>
+            <h2>My Checklist</h2>
+            <p id="selectedServiceText">Select a service to begin</p>
+          </div>
+          <span id="readinessBadge" class="readiness-badge">0%</span>
+        </div>
+
+        <div class="city-control">
+          <label for="citySelect">Your city</label>
+          <select id="citySelect">
+            <option value="Lahore">Lahore</option>
+            <option value="Karachi">Karachi</option>
+            <option value="Islamabad">Islamabad</option>
+            <option value="Rawalpindi">Rawalpindi</option>
+            <option value="Peshawar">Peshawar</option>
+            <option value="Quetta">Quetta</option>
+            <option value="Multan">Multan</option>
+            <option value="Faisalabad">Faisalabad</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="progress-bar"><div id="progressBarFill"></div></div>
+
+        <div id="cityNoteBox" class="city-note hidden"></div>
+
+        <div id="checklistItems" class="checklist-items">
+          <div class="empty-checklist">
+            <div>📋</div>
+            <p>Select a service to see its checklist.</p>
+          </div>
+        </div>
+
+        <div id="processSteps" class="process-steps hidden">
+          <h4>Process steps</h4>
+          <ol id="stepsList"></ol>
+        </div>
+
+        <div id="mistakesBox" class="mistakes-box hidden">
+          <h4>⚠ Common mistakes</h4>
+          <ul id="mistakesList"></ul>
+        </div>
+
+        <div id="checklistNextStep" class="next-step hidden">
+          <strong>Next step</strong>
+          <p>Select the documents you already have.</p>
+        </div>
+
+        <div class="checklist-actions">
+          <button id="shareButton" class="share-button">📤 Share Readiness</button>
+          <button id="printButton" class="print-button">🖨️ Print Checklist</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- TRUST -->
+    <section class="trust-section">
+      <div class="trust-card">
+        <span>🔒</span>
+        <div>
+          <strong>Privacy first</strong>
+          <p>Nothing is uploaded. No CNIC, OTP or passwords needed.</p>
+        </div>
+      </div>
+      <div class="trust-card">
+        <span>🌐</span>
+        <div>
+          <strong>Local language</strong>
+          <p>English, Urdu & Roman Urdu supported.</p>
+        </div>
+      </div>
+      <div class="trust-card">
+        <span>⚠️</span>
+        <div>
+          <strong>Verify officially</strong>
+          <p>Requirements vary by city & department. Always double-check.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT / VISION -->
+    <section class="vision-section">
+      <h2 class="section-title">Why this matters</h2>
+      <p class="vision-text">
+        Incomplete documents waste days, money and hope. Kaghaz Saathi helps citizens prepare before they leave home —
+        reducing unnecessary visits and stress. Future vision: more services, community-verified city updates, and WhatsApp support.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <strong>📄 Kaghaz Saathi AI</strong>
+      <p>Prototype. Always verify final requirements through the relevant official department (NADRA, Passport Office, Excise, DC Office, etc.).</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

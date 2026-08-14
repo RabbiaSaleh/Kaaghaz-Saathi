@@ -1,0 +1,11 @@
+{
+  "name": "Kaghaz Saathi AI",
+  "short_name": "Kaghaz Saathi",
+  "description": "Pakistan Document Preparation Assistant",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f9fc",
+  "theme_color": "#087f5b",
+  "lang": "en",
+  "icons": []
+}
